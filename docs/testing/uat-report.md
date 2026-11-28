@@ -2,7 +2,7 @@
 
 **Project:** Parcel Dispatch and Tracking System (ParcelTrack)  
 **Deliverable:** 5 — Test Plan and Test Cases  
-**Status:** Prepared template — acceptance execution pending
+**Status:** UAT-01 through UAT-07 reported passed on merged main; screenshot evidence is a supplementary attachment pending
 
 ## 1. Purpose
 
@@ -20,25 +20,25 @@ UAT verifies that the implemented workflows meet the practical needs of the defi
 
 | UAT ID | Actor | Scenario | Preconditions | Steps / input | Expected result | Actual result | Acceptance |
 |---|---|---|---|---|---|---|---|
-| UAT-01 | Administrator / Courier Clerk | Register a parcel | Admin account available; pricing row configured | Enter valid synthetic sender/receiver details, weight, distance, and delivery type; request quote and submit | Parcel is registered with a tracking number and Booked status | Not Run | Pending |
-| UAT-02 | Administrator / Courier Clerk | Review a parcel and assign staff | Booked test parcel and staff test account exist | Open parcel details and assign eligible staff | Assigned staff is linked and parcel status/history is updated | Not Run | Pending |
-| UAT-03 | Administrator / Courier Clerk | Manage parcel status and return | Parcel is in a permitted status | Review status actions; initiate return with a reason for an eligible failed parcel | Only permitted actions are available and return initiation is recorded | Not Run | Pending |
-| UAT-04 | Delivery Staff | View assigned deliveries | Delivery Staff account is linked to a staff profile and parcels are assigned | Sign in and open delivery list/details | Staff can view assigned deliveries and cannot access admin-only routes | Not Run | Pending |
-| UAT-05 | Delivery Staff | Update delivery and record failure | Parcel assigned to the signed-in staff member | Update a permitted status; attempt a failed delivery with and without a reason | Permitted update succeeds; failed delivery without a reason is rejected | Not Run | Pending |
-| UAT-06 | Public Customer | Track a parcel | A parcel and shipment history exist | Open public tracking page without login and search using a valid tracking number | Current status and history are displayed | Not Run | Pending |
-| UAT-07 | Public Customer | Verify tracking privacy and error handling | Public tracking page available | Try malformed and unknown tracking numbers; inspect displayed data | Clear errors appear; no private staff account or unnecessary personal details are exposed | Not Run | Pending |
+| UAT-01 | Administrator / Courier Clerk | Register a parcel | Admin account available; pricing row configured | Enter valid synthetic sender/receiver details, weight, distance, and delivery type; request quote and submit | Parcel is registered with a tracking number and Booked status | Passed — confirmed by project owner on merged main (28 Nov 2026) | Accepted (reported) |
+| UAT-02 | Administrator / Courier Clerk | Review a parcel and assign staff | Booked test parcel and staff test account exist | Open parcel details and assign eligible staff | Assigned staff is linked and parcel status/history is updated | Passed — confirmed by project owner on merged main (28 Nov 2026) | Accepted (reported) |
+| UAT-03 | Administrator / Courier Clerk | Manage parcel status and return | Parcel is in a permitted status | Review status actions; initiate return with a reason for an eligible failed parcel | Only permitted actions are available and return initiation is recorded | Passed — confirmed by project owner on merged main (28 Nov 2026) | Accepted (reported) |
+| UAT-04 | Delivery Staff | View assigned deliveries | Delivery Staff account is linked to a staff profile and parcels are assigned | Sign in and open delivery list/details | Staff can view assigned deliveries and cannot access admin-only routes | Passed — confirmed by project owner on merged main (28 Nov 2026) | Accepted (reported) |
+| UAT-05 | Delivery Staff | Update delivery and record failure | Parcel assigned to the signed-in staff member | Update a permitted status; attempt a failed delivery with and without a reason | Permitted update succeeds; failed delivery without a reason is rejected | Passed — confirmed by project owner on merged main (28 Nov 2026) | Accepted (reported) |
+| UAT-06 | Public Customer | Track a parcel | A parcel and shipment history exist | Open public tracking page without login and search using a valid tracking number | Current status and history are displayed | Passed — confirmed by project owner on merged main (28 Nov 2026) | Accepted (reported) |
+| UAT-07 | Public Customer | Verify tracking privacy and error handling | Public tracking page available | Try malformed and unknown tracking numbers; inspect displayed data | Clear errors appear; no private staff account or unnecessary personal details are exposed | Passed — confirmed by project owner on merged main (28 Nov 2026) | Accepted (reported) |
 
 ## 4. Acceptance Record
 
 | UAT ID | Reviewer | Date | Decision (Accepted / Rejected / Conditional) | Comments / evidence |
 |---|---|---|---|---|
-| UAT-01 | To be recorded | Not Run | Pending | |
-| UAT-02 | To be recorded | Not Run | Pending | |
-| UAT-03 | To be recorded | Not Run | Pending | |
-| UAT-04 | To be recorded | Not Run | Pending | |
-| UAT-05 | To be recorded | Not Run | Pending | |
-| UAT-06 | To be recorded | Not Run | Pending | |
-| UAT-07 | To be recorded | Not Run | Pending | |
+| UAT-01 | Project owner confirmation (individual reviewer not supplied) | 28 Nov 2026 | Accepted (reported) | Passed on merged main; screenshot to be attached as supplementary evidence |
+| UAT-02 | Project owner confirmation (individual reviewer not supplied) | 28 Nov 2026 | Accepted (reported) | Passed on merged main; screenshot to be attached as supplementary evidence |
+| UAT-03 | Project owner confirmation (individual reviewer not supplied) | 28 Nov 2026 | Accepted (reported) | Passed on merged main; screenshot to be attached as supplementary evidence |
+| UAT-04 | Project owner confirmation (individual reviewer not supplied) | 28 Nov 2026 | Accepted (reported) | Passed on merged main; screenshot to be attached as supplementary evidence |
+| UAT-05 | Project owner confirmation (individual reviewer not supplied) | 28 Nov 2026 | Accepted (reported) | Passed on merged main; screenshot to be attached as supplementary evidence |
+| UAT-06 | Project owner confirmation (individual reviewer not supplied) | 28 Nov 2026 | Accepted (reported) | Passed on merged main; screenshot to be attached as supplementary evidence |
+| UAT-07 | Project owner confirmation (individual reviewer not supplied) | 28 Nov 2026 | Accepted (reported) | Passed on merged main; screenshot to be attached as supplementary evidence |
 
 ## 5. UAT Exit Criteria
 
@@ -50,14 +50,14 @@ UAT verifies that the implemented workflows meet the practical needs of the defi
 
 ## 6. UAT Conclusion
 
-UAT scenarios are prepared but have not been executed or accepted. Do not mark the system as accepted until the reviewers complete the scenarios and record their decisions.
+The project owner confirmed on 28 November 2026 that UAT-01 through UAT-07 were checked and passed on merged main. Individual reviewer names were not supplied. Screenshot files are to be attached as supplementary evidence under `docs/testing/evidence/`.
 
 
 ---
 
 ## 7. Deliverable 6 — UAT Execution Status
 
-The latest PR #27 CI run passed 38 regular automated tests and 9 isolated MySQL workflow tests, but it did not include human acceptance participants or reviewer decisions. All seven UAT scenarios above therefore remain **Not Run / Pending**. No reviewer sign-off, acceptance, rejection, or conditional acceptance is claimed.
+The merged-main test pass was confirmed by the project owner. The current acceptance record is in Section 10 and supersedes the earlier pending snapshot in this report. Individual reviewer names were not supplied; supplementary screenshots are to be added under `docs/testing/evidence/`.
 
 UAT must be performed separately with the Administrator / Courier Clerk, Delivery Staff, and public Customer workflows, using synthetic data and recording actual results and reviewer decisions.
 
@@ -66,14 +66,12 @@ UAT must be performed separately with the Administrator / Courier Clerk, Deliver
 
 ## 7. Deliverable 6 — Human UAT Remains Pending
 
-The database-backed automated workflow suite is not a substitute for acceptance by project users. All seven UAT scenarios above remain Not Run / Pending.
-
-The Administrator / Courier Clerk, Delivery Staff, and public Customer scenarios must be demonstrated and reviewed using the application UI and synthetic records. Record the participant/reviewer, date, actual result, decision, comments, and screenshot evidence for each scenario. No acceptance or sign-off is claimed in this report.
+The earlier pending status was superseded by the project owner's 28 November 2026 confirmation that all seven UAT scenarios passed on merged main. See the final acceptance table in Section 10. Screenshot evidence remains to be attached as supplementary files.
 
 
 ## 8. Latest automated system test context
 
-CI workflow [46161684598](https://github.com/ShaheerAhmedSiddiqui/Parcel-Dispatch-and-Tracking-System/actions/runs/46161684598) passed 38 regular tests and 9 MySQL-backed workflow tests. This is engineering/system verification, not a human acceptance decision. UAT-01 to UAT-07 must still be demonstrated to the Administrator / Courier Clerk, Delivery Staff, and public Customer representatives, with named reviewers, actual outcomes, decisions, dates and screenshots.
+CI workflow [46161684598](https://github.com/ShaheerAhmedSiddiqui/Parcel-Dispatch-and-Tracking-System/actions/runs/46161684598) passed 38 regular tests and 9 MySQL-backed workflow tests. This is engineering/system verification, not a human acceptance decision. UAT-01 to UAT-07 outcomes are recorded in Section 10 based on project-owner confirmation on merged main. Individual reviewer names were not supplied; screenshots remain supplementary attachments.
 
 
 ---
