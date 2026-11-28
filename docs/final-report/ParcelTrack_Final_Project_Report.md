@@ -507,5 +507,5 @@ The application and report should therefore be presented as a working academic p
 - [ ] Capture actual application screenshots and add the image files listed in docs/screenshots/README.md.
 - [ ] Confirm individual contributions against actual GitHub and project evidence.
 - [ ] Review the final report against the final merged code and updated testing records.
-- [ ] Verify that no credentials, real customer details or private data appear in screenshots or documentation.
+- [ ] Verify that screenshots and documentation contain no real customer information, private/production credentials or session cookies. Public seeded demo credentials may appear only where clearly labelled for local testing.
 - [ ] Obtain team review and merge the Deliverable 8 pull request into main.
