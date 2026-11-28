@@ -59,9 +59,12 @@ function getPermittedStatuses(currentStatus) {
 
 function validateTransition(currentStatus, nextStatus) {
     if (!canTransition(currentStatus, nextStatus)) {
-        throw new Error(
+        const error = new Error(
             `Invalid status transition: ${currentStatus} → ${nextStatus}`
         );
+
+        error.status = 409;
+        throw error;
     }
 
     return true;

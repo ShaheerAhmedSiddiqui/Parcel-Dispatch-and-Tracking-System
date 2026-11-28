@@ -179,9 +179,17 @@ databaseDescribe('ParcelTrack database-backed system workflows', () => {
     // Dispatch must be rejected while the parcel is still unassigned.
     const prematureDispatch = await adminAgent
       .post(`/parcels/${created.parcelId}/status`)
+      .set('Accept', 'application/json')
       .send({ status: STATUSES.DISPATCHED });
-    expect(prematureDispatch.status).not.toBe(200);
+
+    expect(prematureDispatch.status).toBe(409);
+
+    expect(prematureDispatch.body.error).toContain(
+      'Invalid status transition'
+    );
+
     const stillBooked = await parcelRepository.findById(created.parcelId);
+
     expect(stillBooked.current_status).toBe(STATUSES.BOOKED);
     expect(stillBooked.assigned_staff_id).toBeNull();
 
