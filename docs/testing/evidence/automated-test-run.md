@@ -108,3 +108,21 @@ PR [#27](https://github.com/ShaheerAhmedSiddiqui/Parcel-Dispatch-and-Tracking-Sy
 The final PR-branch local verification recorded 38/38 regular tests and 9/9 isolated database integration tests passing; GitHub Actions run [46168205547](https://github.com/ShaheerAhmedSiddiqui/Parcel-Dispatch-and-Tracking-System/actions/runs/46168205547) completed successfully for code commit [`5f92c02`](https://github.com/ShaheerAhmedSiddiqui/Parcel-Dispatch-and-Tracking-System/commit/5f92c029a54cc81d508297afbd07d58a9cb219d2). These results are pre-merge local/CI evidence. A post-merge local verification on `main` should still be recorded.
 
 **Deliverable 6 umbrella acceptance remains open:** do not change UAT-01 through UAT-07 from Not Run / Pending until actual manual UI outcomes, participant/reviewer names, dates, acceptance decisions, and screenshot evidence are recorded. Browser/viewport inspection and remaining database-outage, broader load/concurrency, and security/input checks also remain pending or must be documented as not run with an agreed reason.
+
+---
+
+## 5. Final post-merge evidence — 28 November 2026
+
+**Merged code commit:** [`4e1d84e`](https://github.com/ShaheerAhmedSiddiqui/Parcel-Dispatch-and-Tracking-System/commit/4e1d84eb8d7e692fc9c9869059679783a95c96b1)  
+**Post-merge Actions run:** [46170026887](https://github.com/ShaheerAhmedSiddiqui/Parcel-Dispatch-and-Tracking-System/actions/runs/46170026887) — successful.
+
+The Actions job log confirms:
+- `npm test`: 10 suites passed; 38 tests passed; the database-only suite's 9 tests were skipped in this command by design; 0 failures.
+- `npm run test:db`: 1 suite passed; 9 tests passed; 0 failures.
+- Combined: **47 passing test executions, 0 failures**.
+- The isolated MySQL test runner prepared `parcel_db_test` and seeded synthetic test-only accounts and pricing rules.
+- SYS-09 low-load tracking sample: **3.32 ms p95 over 20 sequential requests** in the CI environment.
+
+The project owner also confirmed that the planned checks were rerun on merged `main` and passed. The local pre-merge Windows terminal outputs are recorded in the prior section. No local screenshot is claimed by this record. The UAT screenshot files are to be attached under this evidence folder as supplementary artifacts.
+
+This evidence is not a full stress/load test; it documents the specific automated workflow executed by the CI job.

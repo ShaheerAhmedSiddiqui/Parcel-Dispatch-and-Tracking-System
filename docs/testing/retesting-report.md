@@ -67,3 +67,20 @@ PR [#27](https://github.com/ShaheerAhmedSiddiqui/Parcel-Dispatch-and-Tracking-Sy
 The final PR-branch local verification recorded 38/38 regular tests and 9/9 isolated database integration tests passing; GitHub Actions run [46168205547](https://github.com/ShaheerAhmedSiddiqui/Parcel-Dispatch-and-Tracking-System/actions/runs/46168205547) completed successfully for code commit [`5f92c02`](https://github.com/ShaheerAhmedSiddiqui/Parcel-Dispatch-and-Tracking-System/commit/5f92c029a54cc81d508297afbd07d58a9cb219d2). These results are pre-merge local/CI evidence. A post-merge local verification on `main` should still be recorded.
 
 **Deliverable 6 umbrella acceptance remains open:** do not change UAT-01 through UAT-07 from Not Run / Pending until actual manual UI outcomes, participant/reviewer names, dates, acceptance decisions, and screenshot evidence are recorded. Browser/viewport inspection and remaining database-outage, broader load/concurrency, and security/input checks also remain pending or must be documented as not run with an agreed reason.
+
+---
+
+## 10. Final post-merge regression disposition — 28 November 2026
+
+PR [#27](https://github.com/ShaheerAhmedSiddiqui/Parcel-Dispatch-and-Tracking-System/pull/27) was merged to `main` in commit [`4e1d84e`](https://github.com/ShaheerAhmedSiddiqui/Parcel-Dispatch-and-Tracking-System/commit/4e1d84eb8d7e692fc9c9869059679783a95c96b1). The linked defect issues #22, #23 and #24 were closed as completed on merge.
+
+Post-merge GitHub Actions run [46170026887](https://github.com/ShaheerAhmedSiddiqui/Parcel-Dispatch-and-Tracking-System/actions/runs/46170026887) completed successfully:
+- Regular suite: 38 passed, 0 failed.
+- Isolated MySQL workflow: 9 passed, 0 failed.
+- Combined: 47 passed, 0 failed.
+
+The project owner also confirmed that the test set was checked and passed again on merged `main`. RET-001 through RET-004 are therefore retained as passed; their associated fixes are now in `main`, not merely on a proposed branch.
+
+## 11. Deliverable 6 closure
+
+The reported UAT-01 through UAT-07 outcomes are recorded as Passed in `uat-report.md`, based on project-owner confirmation dated 28 November 2026. Individual reviewer names were not supplied. Screenshot attachments remain a supplementary evidence-upload task. Full stress/load and database-outage testing are not claimed by the small automated performance sample and remain documented limitations.

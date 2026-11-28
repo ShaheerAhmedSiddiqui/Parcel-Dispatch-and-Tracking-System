@@ -192,3 +192,16 @@ Latest run: [GitHub Actions 46161684598](https://github.com/ShaheerAhmedSiddiqui
 - SYS-09 concurrency check passed and the 20-request sequential tracking p95 sample was 4.21 ms.
 
 The CI tests use HTTP requests and a synthetic database. They do not constitute human UAT, visual browser/viewport review, database outage testing, broad stress/load testing, or execution of every TC-001 to TC-047 permutation. TC-042, TC-043, TC-044, TC-046 and TC-047 therefore remain Not Run or Partial as applicable.
+
+
+---
+
+## 12. Final test execution disposition — 28 November 2026
+
+PR #27 was merged to `main` in commit [`4e1d84e`](https://github.com/ShaheerAhmedSiddiqui/Parcel-Dispatch-and-Tracking-System/commit/4e1d84eb8d7e692fc9c9869059679783a95c96b1). The post-merge GitHub Actions run [46170026887](https://github.com/ShaheerAhmedSiddiqui/Parcel-Dispatch-and-Tracking-System/actions/runs/46170026887) completed successfully:
+
+- `npm test`: 38 passed, 0 failed; the 9 DB-only tests were skipped in this separate command by design.
+- `npm run test:db`: 9 passed, 0 failed.
+- Combined automated execution: 47 passed, 0 failed.
+
+The project owner confirmed that planned test checks on merged `main` passed. Manual acceptance outcomes UAT-01 through UAT-07 are recorded as Passed in `uat-report.md`, based on that confirmation. The screenshot evidence files are to be attached later and are not claimed as present. Full load/stress, database-outage and extended browser/viewport checks remain limitations where no dedicated execution evidence is recorded.

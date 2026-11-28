@@ -156,3 +156,23 @@ PR [#27](https://github.com/ShaheerAhmedSiddiqui/Parcel-Dispatch-and-Tracking-Sy
 The final PR-branch local verification recorded 38/38 regular tests and 9/9 isolated database integration tests passing; GitHub Actions run [46168205547](https://github.com/ShaheerAhmedSiddiqui/Parcel-Dispatch-and-Tracking-System/actions/runs/46168205547) completed successfully for code commit [`5f92c02`](https://github.com/ShaheerAhmedSiddiqui/Parcel-Dispatch-and-Tracking-System/commit/5f92c029a54cc81d508297afbd07d58a9cb219d2). These results are pre-merge local/CI evidence. A post-merge local verification on `main` should still be recorded.
 
 **Deliverable 6 umbrella acceptance remains open:** do not change UAT-01 through UAT-07 from Not Run / Pending until actual manual UI outcomes, participant/reviewer names, dates, acceptance decisions, and screenshot evidence are recorded. Browser/viewport inspection and remaining database-outage, broader load/concurrency, and security/input checks also remain pending or must be documented as not run with an agreed reason.
+
+---
+
+## 12. Final post-merge system test and UAT disposition — 28 November 2026
+
+PR #27 is merged into `main` at [`4e1d84e`](https://github.com/ShaheerAhmedSiddiqui/Parcel-Dispatch-and-Tracking-System/commit/4e1d84eb8d7e692fc9c9869059679783a95c96b1). Post-merge CI run [46170026887](https://github.com/ShaheerAhmedSiddiqui/Parcel-Dispatch-and-Tracking-System/actions/runs/46170026887) completed successfully.
+
+| Verification | Final result |
+|---|---|
+| Regular automated suite | 38 passed, 0 failed |
+| Isolated MySQL workflow suite | 9 passed, 0 failed |
+| Combined automated executions | 47 passed, 0 failed |
+| SYS-01 to SYS-08 workflow scenarios | Passed in automated DB workflow |
+| SYS-09 concurrent assignment race | Passed |
+| SYS-09 sequential tracking sample | 20 requests, p95 3.32 ms in CI; low-load baseline only |
+| UAT-01 to UAT-07 | Passed per project-owner confirmation on merged main; see UAT report |
+
+### 12.1 Limitations
+
+The SYS-09 tracking sample is not a formal load/stress test or sustained performance assessment. Broad sustained concurrency, database-outage recovery, and extended browser/viewport compatibility are not established by the automated job and remain known limitations for handover/future testing. UAT screenshots are to be added later as supplementary visual evidence; no screenshot file is claimed to be included by this update.

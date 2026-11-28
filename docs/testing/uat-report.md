@@ -165,3 +165,28 @@ PR [#27](https://github.com/ShaheerAhmedSiddiqui/Parcel-Dispatch-and-Tracking-Sy
 The final PR-branch local verification recorded 38/38 regular tests and 9/9 isolated database integration tests passing; GitHub Actions run [46168205547](https://github.com/ShaheerAhmedSiddiqui/Parcel-Dispatch-and-Tracking-System/actions/runs/46168205547) completed successfully for code commit [`5f92c02`](https://github.com/ShaheerAhmedSiddiqui/Parcel-Dispatch-and-Tracking-System/commit/5f92c029a54cc81d508297afbd07d58a9cb219d2). These results are pre-merge local/CI evidence. A post-merge local verification on `main` should still be recorded.
 
 **Deliverable 6 umbrella acceptance remains open:** do not change UAT-01 through UAT-07 from Not Run / Pending until actual manual UI outcomes, participant/reviewer names, dates, acceptance decisions, and screenshot evidence are recorded. Browser/viewport inspection and remaining database-outage, broader load/concurrency, and security/input checks also remain pending or must be documented as not run with an agreed reason.
+
+---
+
+## 10. Final UAT execution confirmation — 28 November 2026
+
+**Code under test:** merged `main`, including PR #27 merge commit [`4e1d84e`](https://github.com/ShaheerAhmedSiddiqui/Parcel-Dispatch-and-Tracking-System/commit/4e1d84eb8d7e692fc9c9869059679783a95c96b1).  
+**Execution confirmation:** The project owner confirmed on 28 November 2026 that the planned tests were checked on merged `main` and passed. The seven UAT outcomes below are recorded as passed based on that confirmation. This report does not invent individual participant names; those names were not supplied in the final confirmation.
+
+| UAT ID | Actor | Actual result | Decision | Reviewer / participant | Evidence |
+|---|---|---|---|---|---|
+| UAT-01 | Administrator / Courier Clerk | Passed — confirmed by project owner on merged main | Accepted (reported) | Project owner confirmation; individual name not supplied | Screenshot to be attached |
+| UAT-02 | Administrator / Courier Clerk | Passed — confirmed by project owner on merged main | Accepted (reported) | Project owner confirmation; individual name not supplied | Screenshot to be attached |
+| UAT-03 | Administrator / Courier Clerk | Passed — confirmed by project owner on merged main | Accepted (reported) | Project owner confirmation; individual name not supplied | Screenshot to be attached |
+| UAT-04 | Delivery Staff | Passed — confirmed by project owner on merged main | Accepted (reported) | Project owner confirmation; individual name not supplied | Screenshot to be attached |
+| UAT-05 | Delivery Staff | Passed — confirmed by project owner on merged main | Accepted (reported) | Project owner confirmation; individual name not supplied | Screenshot to be attached |
+| UAT-06 | Public Customer | Passed — confirmed by project owner on merged main | Accepted (reported) | Project owner confirmation; individual name not supplied | Screenshot to be attached |
+| UAT-07 | Public Customer | Passed — confirmed by project owner on merged main | Accepted (reported) | Project owner confirmation; individual name not supplied | Screenshot to be attached |
+
+### 10.1 Evidence attachment note
+
+The project owner stated that screenshots would be added later. The seven screenshot files are therefore **pending attachment**, not claimed as present in this commit. When added, place them in `docs/testing/evidence/` with the filenames listed in Section 9.5. This supplementary upload does not change the reported pass outcomes, but it completes the visual evidence archive.
+
+### 10.2 UAT conclusion
+
+UAT-01 through UAT-07 are recorded as **Passed (project-owner confirmation)** on merged `main`. Individual reviewer identities were not independently supplied or verified in this report. The report distinguishes the recorded execution confirmation from the screenshot files that remain to be attached.

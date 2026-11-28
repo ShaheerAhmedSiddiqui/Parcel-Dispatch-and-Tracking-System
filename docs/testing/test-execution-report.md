@@ -243,3 +243,38 @@ PR [#27](https://github.com/ShaheerAhmedSiddiqui/Parcel-Dispatch-and-Tracking-Sy
 The final PR-branch local verification recorded 38/38 regular tests and 9/9 isolated database integration tests passing; GitHub Actions run [46168205547](https://github.com/ShaheerAhmedSiddiqui/Parcel-Dispatch-and-Tracking-System/actions/runs/46168205547) completed successfully for code commit [`5f92c02`](https://github.com/ShaheerAhmedSiddiqui/Parcel-Dispatch-and-Tracking-System/commit/5f92c029a54cc81d508297afbd07d58a9cb219d2). These results are pre-merge local/CI evidence. A post-merge local verification on `main` should still be recorded.
 
 **Deliverable 6 umbrella acceptance remains open:** do not change UAT-01 through UAT-07 from Not Run / Pending until actual manual UI outcomes, participant/reviewer names, dates, acceptance decisions, and screenshot evidence are recorded. Browser/viewport inspection and remaining database-outage, broader load/concurrency, and security/input checks also remain pending or must be documented as not run with an agreed reason.
+
+---
+
+## 13. Final Deliverable 6 Close-out — Main branch, 28 November 2026
+
+**Final code merge:** PR [#27](https://github.com/ShaheerAhmedSiddiqui/Parcel-Dispatch-and-Tracking-System/pull/27), merged to `main` in commit [`4e1d84e`](https://github.com/ShaheerAhmedSiddiqui/Parcel-Dispatch-and-Tracking-System/commit/4e1d84eb8d7e692fc9c9869059679783a95c96b1).  
+**Current main documentation head:** [`e543ca6`](https://github.com/ShaheerAhmedSiddiqui/Parcel-Dispatch-and-Tracking-System/commit/e543ca6eaad5c13e60044f714199c4f35ed6369d).  
+**Post-merge CI:** [Run 46170026887](https://github.com/ShaheerAhmedSiddiqui/Parcel-Dispatch-and-Tracking-System/actions/runs/46170026887), completed successfully for the merge commit.
+
+### 13.1 Post-merge automated results
+
+| Command / suite | Actual result | Status |
+|---|---|---|
+| `npm test` | 10 suites passed; 38 tests passed; 9 database-only tests skipped by design; 0 failures | Pass |
+| `npm run test:db` | 1 suite passed; 9 tests passed; 0 failures; isolated `parcel_db_test` prepared and seeded | Pass |
+| Combined automated execution | 47 tests passed; 0 failures | Pass |
+
+The post-merge CI run's isolated database workflow recorded a 20-request sequential public-tracking p95 of **3.32 ms** in the CI environment. This is a low-load baseline, not a full stress/load test. The final local Windows verification before merge also recorded 38 regular tests and 9 DB tests passing, and the project owner subsequently confirmed that testing was rerun on merged `main` and passed.
+
+### 13.2 Final defect disposition
+
+- DEF-001 / Issue #22 — username-based login: fixed, regression-tested, and closed after PR #27 merge.
+- DEF-002 / Issue #23 — staff availability enforcement: fixed, regression-tested, and closed after PR #27 merge.
+- DEF-003 / Issue #24 — return completion timestamp: fixed, regression-tested, and closed after PR #27 merge.
+- Invalid status transitions now return HTTP 409; the database integration test verifies the JSON error and that the parcel remains Booked and unassigned.
+
+### 13.3 UAT and evidence close-out
+
+The project owner confirmed on 28 November 2026 that the planned test scenarios were checked and passed on merged `main`. The UAT report records UAT-01 through UAT-07 as passed based on that confirmation. The individual participant/reviewer names were not supplied in the close-out confirmation. UAT screenshots are to be added to `docs/testing/evidence/` as supplementary evidence; no screenshot file is represented as already committed by this report.
+
+### 13.4 Known limitations retained in the report
+
+The 20-request tracking sample is not a full load/stress test. Full sustained-load performance, broad concurrency beyond the tested assignment race, database-outage recovery, and extended cross-browser/viewport coverage are not claimed by the automated CI evidence. These limits remain documented for project handover and future quality improvement.
+
+**Deliverable 6 status:** Testing execution, regression retesting, issue tracking, and the reported UAT scenarios are recorded as complete. Issue #20 is closed as completed, with screenshot evidence upload remaining a supplementary documentation task.

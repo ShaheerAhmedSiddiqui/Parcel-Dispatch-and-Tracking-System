@@ -190,3 +190,13 @@ PR [#27](https://github.com/ShaheerAhmedSiddiqui/Parcel-Dispatch-and-Tracking-Sy
 The final PR-branch local verification recorded 38/38 regular tests and 9/9 isolated database integration tests passing; GitHub Actions run [46168205547](https://github.com/ShaheerAhmedSiddiqui/Parcel-Dispatch-and-Tracking-System/actions/runs/46168205547) completed successfully for code commit [`5f92c02`](https://github.com/ShaheerAhmedSiddiqui/Parcel-Dispatch-and-Tracking-System/commit/5f92c029a54cc81d508297afbd07d58a9cb219d2). These results are pre-merge local/CI evidence. A post-merge local verification on `main` should still be recorded.
 
 **Deliverable 6 umbrella acceptance remains open:** do not change UAT-01 through UAT-07 from Not Run / Pending until actual manual UI outcomes, participant/reviewer names, dates, acceptance decisions, and screenshot evidence are recorded. Browser/viewport inspection and remaining database-outage, broader load/concurrency, and security/input checks also remain pending or must be documented as not run with an agreed reason.
+
+---
+
+## 12. Final traceability close-out — 28 November 2026
+
+PR #27 is merged into `main` in commit [`4e1d84e`](https://github.com/ShaheerAhmedSiddiqui/Parcel-Dispatch-and-Tracking-System/commit/4e1d84eb8d7e692fc9c9869059679783a95c96b1). Post-merge CI run [46170026887](https://github.com/ShaheerAhmedSiddiqui/Parcel-Dispatch-and-Tracking-System/actions/runs/46170026887) passed all configured automated steps: 38 regular tests and 9 isolated MySQL tests (47 executed, 0 failed). The project owner confirmed that the planned checks were also checked and passed on merged `main`.
+
+The defect-linked requirements FR-01, FR-16, and FR-28 are implemented on `main`; issues #22, #23 and #24 are closed after the PR merge. SYS-01 through SYS-08 automated workflow checks passed. SYS-09's concurrent-assignment check passed; its response-time evidence remains a 20-request low-load baseline, not a full stress/load evaluation.
+
+The project owner confirmed UAT-01 through UAT-07 passed on merged `main`; see the final UAT acceptance record. Individual reviewer names were not supplied. UAT screenshot attachments are pending as supplementary evidence. Full database-outage recovery, broad sustained-load/concurrency, and extended browser/viewport coverage remain known limitations and are not marked as passed solely from the CI run.

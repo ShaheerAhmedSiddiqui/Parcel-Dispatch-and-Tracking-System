@@ -83,3 +83,17 @@ PR [#27](https://github.com/ShaheerAhmedSiddiqui/Parcel-Dispatch-and-Tracking-Sy
 The final PR-branch local verification recorded 38/38 regular tests and 9/9 isolated database integration tests passing; GitHub Actions run [46168205547](https://github.com/ShaheerAhmedSiddiqui/Parcel-Dispatch-and-Tracking-System/actions/runs/46168205547) completed successfully for code commit [`5f92c02`](https://github.com/ShaheerAhmedSiddiqui/Parcel-Dispatch-and-Tracking-System/commit/5f92c029a54cc81d508297afbd07d58a9cb219d2). These results are pre-merge local/CI evidence. A post-merge local verification on `main` should still be recorded.
 
 **Deliverable 6 umbrella acceptance remains open:** do not change UAT-01 through UAT-07 from Not Run / Pending until actual manual UI outcomes, participant/reviewer names, dates, acceptance decisions, and screenshot evidence are recorded. Browser/viewport inspection and remaining database-outage, broader load/concurrency, and security/input checks also remain pending or must be documented as not run with an agreed reason.
+
+---
+
+## 6. Final defect disposition — 28 November 2026
+
+All three source-confirmed defects were corrected in PR #27, merged into `main` in commit [`4e1d84e`](https://github.com/ShaheerAhmedSiddiqui/Parcel-Dispatch-and-Tracking-System/commit/4e1d84eb8d7e692fc9c9869059679783a95c96b1), and closed as completed:
+
+| Defect | Requirement | Resolution | GitHub disposition |
+|---|---|---|---|
+| DEF-001 — username-based login | FR-01 | Login accepts username or email; regression tests passed | [Issue #22](https://github.com/ShaheerAhmedSiddiqui/Parcel-Dispatch-and-Tracking-System/issues/22) — Closed |
+| DEF-002 — staff availability enforcement | FR-16 | Only eligible AVAILABLE staff are assignable; transactional reservation/release implemented | [Issue #23](https://github.com/ShaheerAhmedSiddiqui/Parcel-Dispatch-and-Tracking-System/issues/23) — Closed |
+| DEF-003 — return completion timestamp | FR-28 / NFR-24 | Normal return completion path persists `completed_at` transactionally | [Issue #24](https://github.com/ShaheerAhmedSiddiqui/Parcel-Dispatch-and-Tracking-System/issues/24) — Closed |
+
+The post-merge workflow [46170026887](https://github.com/ShaheerAhmedSiddiqui/Parcel-Dispatch-and-Tracking-System/actions/runs/46170026887) passed 38 regular tests and 9 isolated MySQL workflow tests. The project owner confirmed that the planned test set passed on merged `main`. Remaining quality limitations (full stress/load, database-outage recovery, extended cross-browser/viewport) are documented separately, rather than represented as confirmed defects.
