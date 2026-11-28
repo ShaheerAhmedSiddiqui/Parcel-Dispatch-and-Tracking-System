@@ -83,6 +83,7 @@ Parcel-Dispatch-and-Tracking-System/
 │   ├── generate-hash.js
 │   ├── schema.sql
 │   ├── seed.sql
+│   ├── demo-seed.sql
 │   ├── test-connection.js
 │   ├── test-parcel-repository.js
 │   └── test-repositories.js
@@ -92,6 +93,7 @@ Parcel-Dispatch-and-Tracking-System/
 │   ├── SRS_dlv_2/
 │   ├── design/
 │   ├── project_proposal/
+│   ├── testing/
 │   └── workflow-notes.md
 ├── public/
 │   ├── css/
@@ -114,13 +116,21 @@ Parcel-Dispatch-and-Tracking-System/
 │       ├── admin/
 │       ├── partials/
 │       └── staff/
+├── scripts/
+│   └── run-database-tests.js
 ├── test/
-│   └── app.test.js
+│   ├── app.test.js
+│   ├── controllers/
+│   ├── services/
+│   ├── repositories/
+│   ├── routes/
+│   └── database/
 ├── .gitignore
 ├── AGENTS.md
 ├── LICENSE
 ├── package.json
 ├── package-lock.json
+├── .env.example
 └── README.md
 ```
 
@@ -135,7 +145,9 @@ Parcel-Dispatch-and-Tracking-System/
 - `src/repositories/` — SQL queries and database operations.
 - `database/schema.sql` — creates the database tables.
 - `database/seed.sql` — inserts development users and delivery-staff profiles.
-- `test/app.test.js` — current Jest/Supertest application-level tests.
+- `database/demo-seed.sql` — inserts clearly labelled synthetic pricing rules for a local demonstration without overwriting existing configured rules.
+- `scripts/run-database-tests.js` — prepares the guarded `parcel_db_test` database and runs the MySQL-backed workflow suite.
+- `test/` — Jest/Supertest application, controller, service, repository, route, and database test suites.
 
 ## 5. Prerequisites
 
@@ -239,7 +251,13 @@ mysql -h localhost -P 3307 -u root -p < database/seed.sql
 
 The seed script creates the development administrator and delivery-staff accounts described in the **Development Login Accounts** section below. Run this seed script only once on a fresh database unless you have intentionally cleared the existing seed records; it does not use duplicate-safe inserts.
 
-> **Important — pricing configuration is not seeded yet:** `database/seed.sql` currently inserts users and delivery-staff profiles but does not insert any records into `pricing_rules`. The application creates the pricing table, but the quote and parcel-registration features require a matching pricing row. Ask the project team for the approved base charge, per-kilogram rate, and per-kilometre rate, then add the agreed rules for the delivery types being used. No tariff values are included here because they have not been supplied as approved project values. Until pricing rows are added, charge quotes and parcel registration will fail with a missing-pricing-rule message.
+> **Pricing setup for a local demonstration:** `database/seed.sql` creates development users and staff profiles but intentionally does not invent official courier tariffs. To make quoting and parcel registration demonstrable on a fresh local database, run the separate `database/demo-seed.sql` script:
+>
+> ```bash
+> mysql -h localhost -P 3307 -u root -p < database/demo-seed.sql
+> ```
+>
+> The script inserts synthetic example rates for STANDARD, EXPRESS, and SAME_DAY. These values are for academic demonstration only and are **not approved or production courier prices**. It uses `INSERT IGNORE`, so existing pricing rows are preserved. Replace or configure the values only when the project team has agreed on the actual rates.
 
 ### Step 6 — Start the application
 
@@ -265,7 +283,7 @@ The current `database/seed.sql` creates the following active development account
 | Delivery Staff | `ali@parcel.test` | `Password@123` |
 | Delivery Staff | `sara@parcel.test` | `Password@123` |
 
-Open `http://localhost:3000/login` and sign in using the **email address** and password. The current login form and controller authenticate by email; username login is not currently wired into the login flow, even though usernames are stored in the database.
+Open `http://localhost:3000/login` and sign in using either the account's **username or email address**, together with its password. The login form accepts both identifiers.
 
 An inactive test staff account (`old@parcel.test`) is also present in the seed data and cannot be used to sign in.
 
@@ -279,7 +297,7 @@ An inactive test staff account (`old@parcel.test`) is also present in the seed d
 | `GET` | `/about` | Public | About page |
 | `GET` | `/health` | Public | Application health/liveness response |
 | `GET` | `/login` | Public | Display staff login form |
-| `POST` | `/login` | Public | Authenticate staff using email and password |
+| `POST` | `/login` | Public | Authenticate staff using username or email and password |
 | `POST` | `/logout` | Authenticated staff | Destroy the staff session and log out |
 | `GET` | `/track` | Public | Display tracking form |
 | `GET` | `/track?trackingNumber=PT-000001` | Public | Search for a parcel and display its status/history |
@@ -302,27 +320,52 @@ Customers do not have accounts or a customer dashboard. Public tracking is read-
 
 ## 9. Running Tests
 
-The current npm test command is:
+Install dependencies first:
+
+```bash
+npm install
+```
+
+### Regular Jest and Supertest suite
+
+Run:
 
 ```bash
 npm test
 ```
 
-The `test` script in `package.json` runs Jest with coverage enabled (`jest --coverage`). The current test folder contains `test/app.test.js`, which includes basic application checks for:
+This command runs Jest with coverage enabled (`jest --coverage`). The suite includes application, controller, service, repository, and route checks. The database-backed workflow suite is intentionally skipped by this command and must be run separately.
 
-- `GET /health` returning a successful health response.
-- `GET /` rendering the home page.
-- An unknown route returning a 404 page.
+### MySQL-backed workflow integration suite
 
-The test suite is still limited. The current `package.json` does **not** define separate `test:unit`, `test:integration`, or `dev` scripts. Do not use those commands unless the scripts are added to `package.json` later. The database diagnostic scripts in `database/` are manual scripts, not part of the Jest command.
+Make sure MySQL is running and `.env` contains valid connection settings. Then run:
 
-To run the database connection diagnostic after configuring `.env` and creating the database, use:
+```bash
+npm run test:db
+```
+
+The script creates or updates the guarded `parcel_db_test` database, applies the project schema, seeds test-only accounts and synthetic test pricing, and runs `test/database/parcelWorkflow.integration.test.js`. The runner validates the database name before making changes. Do not change its target to `parcel_db` or any database containing real or important data.
+
+### Recorded verification baseline
+
+The Deliverable 6 / Deliverable 7 evidence records:
+- Regular suite: 38 passed, 0 failed.
+- Separate MySQL-backed suite: 9 passed, 0 failed.
+- Combined: 47 passed, 0 failed in the documented CI run.
+
+These are recorded results for the referenced run, not a guarantee that tests will pass on every developer machine. Re-run both commands after local changes and review the Jest output and coverage summary. See `docs/testing/` for the test plan, execution reports, defect records, retesting evidence, requirements traceability matrix, UAT record, and software quality metrics report.
+
+The package does not define `test:unit`, `test:integration`, or `dev` scripts. Use only the scripts actually listed in `package.json`.
+
+### Database connection diagnostic
+
+To check the configured MySQL connection, run:
 
 ```bash
 node database/test-connection.js
 ```
 
-Other database helper scripts are available in the `database/` directory. They require a running MySQL instance and a correctly configured local `.env` file.
+This is a diagnostic script; it is not a substitute for either Jest test command.
 
 ## 10. Screenshots
 
@@ -350,10 +393,10 @@ Only commit screenshots containing synthetic/demo parcel data. Do not include re
 
 ## 11. Current Limitations and Development Notes
 
-- Pricing rules are not currently inserted by `database/seed.sql`; approved rates must be added to `pricing_rules` before quote and registration workflows can be used.
-- Staff login currently accepts email and password, not username and password.
-- The Jest suite currently contains only basic application smoke tests. More unit and route/integration tests are still needed for the business rules and workflows.
-- There is no dedicated `test:unit`, `test:integration`, or `dev` npm script in the current `package.json`.
+- The standard development seed does not contain official pricing rules. `database/demo-seed.sql` provides synthetic demonstration rates only; formal tariff values must be agreed by the project team.
+- Staff login accepts either username or email and password.
+- Automated tests cover multiple application layers, but coverage is not complete. The Deliverable 7 report records 45.84% Jest line coverage, with controllers and repositories identified as priority areas for additional tests.
+- There is no dedicated `test:unit`, `test:integration`, or `dev` npm script in the current `package.json`; use `npm test` and `npm run test:db`.
 - The current implementation uses the default in-memory Express session store. This is suitable only for a local demonstration, not a production deployment.
 - CSRF protection and login rate limiting/account lockout are not currently implemented.
 - Screenshots of the running application still need to be captured and committed under `docs/screenshots/`.
@@ -382,6 +425,7 @@ Project documents are maintained in the `docs/` directory:
 - **Design documents:** `docs/design/`
 - **Backend implementation notes:** `docs/BACKEND.md`
 - **GitHub workflow notes:** `docs/workflow-notes.md`
+- **Software testing and quality reports:** `docs/testing/`, including the final Deliverable 7 software quality metrics report.
 
 ## 15. License
 
