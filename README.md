@@ -354,8 +354,9 @@ The Deliverable 6 / Deliverable 7 evidence records:
 - Regular suite: 38 passed, 0 failed.
 - Separate MySQL-backed suite: 9 passed, 0 failed.
 - Combined: 47 passed, 0 failed in the documented CI run.
+- D8 branch verification: [PR CI run 46188806139](https://github.com/ShaheerAhmedSiddiqui/Parcel-Dispatch-and-Tracking-System/actions/runs/46188806139) also passed the regular 38-test suite and the separate 9-test MySQL workflow suite (47 passed, 0 failed combined).
 
-These are recorded results for the referenced run, not a guarantee that tests will pass on every developer machine. Re-run both commands after local changes and review the Jest output and coverage summary. See `docs/testing/` for the test plan, execution reports, defect records, retesting evidence, requirements traceability matrix, UAT record, and software quality metrics report.
+These are recorded results for the referenced CI runs, not a guarantee that tests will pass on every developer machine. A local clean setup and browser demonstration are still required for final release evidence. Re-run both commands after local changes and review the Jest output and coverage summary. See `docs/testing/` for the test plan, execution reports, defect records, retesting evidence, requirements traceability matrix, UAT record, and software quality metrics report.
 
 The package does not define `test:unit`, `test:integration`, or `dev` scripts. Use only the scripts actually listed in `package.json`.
 
