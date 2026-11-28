@@ -128,3 +128,20 @@ CI run [46161684598](https://github.com/ShaheerAhmedSiddiqui/Parcel-Dispatch-and
 - Isolated database suite: 9 passed, 0 failed.
 - Total executed in the CI job: 47 tests passed, 0 failed.
 - Tracking performance sample: p95 4.21 ms for 20 sequential requests in this CI runner. This is not a representative load test or a formal NFR acceptance result.
+
+
+---
+
+## 11. Latest local and CI verification — 28 November 2026
+
+The final local Windows execution on PR branch commit [5f92c02](https://github.com/ShaheerAhmedSiddiqui/Parcel-Dispatch-and-Tracking-System/commit/5f92c029a54cc81d508297afbd07d58a9cb219d2) recorded:
+
+| Command | Result |
+|---|---|
+| `npm test` | 38 passed, 0 failed; 9 database tests skipped by design |
+| `npm run test:db` | 9 passed, 0 failed |
+| `git diff --check` | Passed |
+
+The DB run recorded **14.79 ms p95** for 20 sequential public-tracking requests in the local Windows environment. The CI workflow [46168205547](https://github.com/ShaheerAhmedSiddiqui/Parcel-Dispatch-and-Tracking-System/actions/runs/46168205547) for this commit completed successfully, including both automated test steps.
+
+The latest verified automated total is **47 passed, 0 failed**. This confirms the selected automated checks only. SYS-09 remains Partial Pass because broad load/stress, sustained concurrency, database-outage and browser/viewport testing remain outstanding. Human UAT-01 to UAT-07 remain Not Run / Pending until completed and reviewed by the project actors.

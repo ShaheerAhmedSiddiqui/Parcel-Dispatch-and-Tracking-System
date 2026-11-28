@@ -200,3 +200,35 @@ The latest CI run passed **38 regular automated tests + 9 isolated MySQL workflo
 This is automated CI evidence on the PR branch, not proof of human UAT or full visual browser compatibility. The p95 sample is a small, sequential, low-load baseline—not a stress/load test or a substitute for the complete NFR-05/NFR-06 performance assessment. Database-outage behavior, broad concurrency/load targets, manual responsive-browser inspection, and the seven human UAT decisions remain outstanding.
 
 The three source-confirmed defects have passed their regression coverage on PR #27. They remain associated with an open PR and are not yet merged into `main`.
+
+
+---
+
+## 12. Final Windows and PR-branch verification — 28 November 2026
+
+**Verified commit:** [5f92c02](https://github.com/ShaheerAhmedSiddiqui/Parcel-Dispatch-and-Tracking-System/commit/5f92c029a54cc81d508297afbd07d58a9cb219d2)  
+**Branch:** `fix/deliverable-6-verified-defects`
+
+The following commands were executed locally in Windows PowerShell after the invalid-transition response correction:
+
+| Command | Result |
+|---|---|
+| `npm run test:db` | 1 suite passed; 9 tests passed; 0 failed |
+| `npm test` | 10 suites passed; 38 tests passed; 0 failed; 1 database-only suite and its 9 tests skipped by design |
+| `git diff --check` | Passed (no whitespace errors) |
+
+Local regular-suite coverage: **45.86% statements, 31.04% branches, 38.23% functions, 45.84% lines**.
+
+The local database suite recorded a low-load tracking p95 of **14.79 ms across 20 sequential requests**. This is a small sequential baseline, not a full load/stress test.
+
+GitHub Actions run [46168205547](https://github.com/ShaheerAhmedSiddiqui/Parcel-Dispatch-and-Tracking-System/actions/runs/46168205547), for commit `5f92c029a54cc81d508297afbd07d58a9cb219d2`, completed successfully. The `automated-tests` job completed both the regular unit/HTTP test step and the isolated MySQL workflow test step.
+
+### 12.1 Latest execution interpretation
+
+The latest verified total is **38 regular tests + 9 database-backed tests = 47 passing test executions, 0 failures**. The 9 database tests are intentionally skipped by `npm test` because `npm run test:db` executes them separately against the guarded `parcel_db_test` database.
+
+The status-machine correction now attaches HTTP status 409 to invalid transitions. The DB integration test explicitly requests JSON, asserts the 409 response and error message, and verifies that the parcel remains Booked and unassigned.
+
+### 12.2 Remaining work
+
+Human UAT-01 through UAT-07, named reviewer decisions, browser/viewport inspection screenshots, database-outage testing, and broader load/concurrency/security checks have **not** been completed by these automated runs. They remain pending and must not be recorded as passed without execution and evidence.

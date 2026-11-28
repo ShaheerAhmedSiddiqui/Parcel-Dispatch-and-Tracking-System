@@ -63,3 +63,37 @@ These are new tests and are not part of the original screenshot evidence. Captur
 **Combined result:** 47 tests passed, 0 failed. This CI evidence is on PR #27 and does not mean the fixes are merged to `main`.
 
 The original two Windows screenshots above remain evidence for the earlier 31-test local baseline. CI run evidence is linked above; no CI screenshot is represented as a local Windows test.
+
+
+---
+
+## 4. Final Windows and PR-branch verification — 28 November 2026
+
+**Verified commit:** [5f92c02](https://github.com/ShaheerAhmedSiddiqui/Parcel-Dispatch-and-Tracking-System/commit/5f92c029a54cc81d508297afbd07d58a9cb219d2)  
+**GitHub Actions run:** [46168205547](https://github.com/ShaheerAhmedSiddiqui/Parcel-Dispatch-and-Tracking-System/actions/runs/46168205547) — completed successfully.
+
+### Local Windows PowerShell results supplied during execution
+
+**Command: `npm run test:db`**
+- 1 suite passed; 9 tests passed; 0 failed.
+- Isolated database prepared: `parcel_db_test`.
+- Synthetic test accounts and synthetic pricing rules seeded in that database only.
+- SYS-09 low-load tracking p95: **14.79 ms** for 20 sequential requests.
+- Execution time: 4.207 seconds.
+
+**Command: `npm test`**
+- 10 suites passed; 1 database-only suite skipped by design.
+- 38 tests passed; 9 database tests skipped by design; 0 failures.
+- Execution time: 6.262 seconds.
+- Coverage: 45.86% statements, 31.04% branches, 38.23% functions, 45.84% lines.
+
+**Command: `git diff --check`**
+- Passed with no output/errors.
+
+The two local command outputs were supplied as terminal text in the project conversation. They are recorded here as execution-log evidence; no local screenshot file is claimed to be committed by this entry.
+
+### GitHub Actions confirmation
+
+Run [46168205547](https://github.com/ShaheerAhmedSiddiqui/Parcel-Dispatch-and-Tracking-System/actions/runs/46168205547) for commit `5f92c029a54cc81d508297afbd07d58a9cb219d2` completed successfully. The job steps for both `npm test` and `npm run test:db` passed.
+
+**Interpretation:** 38 regular tests + 9 separate database-backed tests = 47 passing test executions and 0 failures. The response-time sample is not a full load test. These records do not replace human UAT or browser/viewport screenshots.

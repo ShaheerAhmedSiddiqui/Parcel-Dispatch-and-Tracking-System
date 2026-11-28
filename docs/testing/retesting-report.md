@@ -40,3 +40,19 @@ All three fixes passed targeted regression coverage on PR #27. Keep the defect i
 ## 7. Current Retest Execution Link
 
 The proposed regression tests and isolated database workflow suite are in [PR #27](https://github.com/ShaheerAhmedSiddiqui/Parcel-Dispatch-and-Tracking-System/pull/27). CI run [46161684598](https://github.com/ShaheerAhmedSiddiqui/Parcel-Dispatch-and-Tracking-System/actions/runs/46161684598) completed successfully: 38 regular tests and 9 MySQL workflow tests passed. The retest records above are Pass on the PR branch, pending merge to `main`.
+
+
+---
+
+## 8. Additional Retest — Invalid status transition response
+
+| Retest ID | Related change | Fix commit / PR | Retest steps | Expected result | Actual result | Status |
+|---|---|---|---|---|---|---|
+| RET-004 | Invalid parcel status transition response contract | [commit 5f92c02](https://github.com/ShaheerAhmedSiddiqui/Parcel-Dispatch-and-Tracking-System/commit/5f92c029a54cc81d508297afbd07d58a9cb219d2), PR #27 | Attempt to dispatch a Booked, unassigned parcel; request JSON; inspect status/message and persisted parcel | HTTP 409 with an invalid-transition message; parcel remains Booked and unassigned | Local `npm run test:db` passed 9/9 with explicit assertions; GitHub Actions run [46168205547](https://github.com/ShaheerAhmedSiddiqui/Parcel-Dispatch-and-Tracking-System/actions/runs/46168205547) passed | Pass — PR branch; awaiting merge |
+
+## 9. Latest regression verification — 28 November 2026
+
+- Local `npm test`: 38 passed, 0 failed (9 database tests skipped here by design).
+- Local `npm run test:db`: 9 passed, 0 failed.
+- GitHub Actions run [46168205547](https://github.com/ShaheerAhmedSiddiqui/Parcel-Dispatch-and-Tracking-System/actions/runs/46168205547): completed successfully for commit `5f92c029a54cc81d508297afbd07d58a9cb219d2`.
+- All these passes apply to the PR branch; merge to `main` and post-merge verification remain separate steps.

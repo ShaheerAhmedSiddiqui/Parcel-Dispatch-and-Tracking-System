@@ -138,3 +138,19 @@ For each UAT ID, capture:
 - Any defect issue reference and reproduction steps if the outcome differs from expectation.
 
 Update the UAT scenario row and Acceptance Record only after the reviewer actually performs the scenario. Do not mark a scenario accepted based only on the automated CI run. All seven acceptance decisions are currently **Pending**.
+
+
+---
+
+## 10. Latest automated verification context — 28 November 2026
+
+The final invalid-status-transition correction is included in PR branch commit [5f92c02](https://github.com/ShaheerAhmedSiddiqui/Parcel-Dispatch-and-Tracking-System/commit/5f92c029a54cc81d508297afbd07d58a9cb219d2).
+
+Local Windows PowerShell execution:
+- `npm run test:db`: 9 passed, 0 failed; isolated `parcel_db_test` prepared successfully.
+- `npm test`: 38 passed, 0 failed; the 9 DB tests are skipped here because the database suite is run separately.
+- Local database tracking p95: 14.79 ms for 20 sequential requests (low-load baseline only).
+
+GitHub Actions run [46168205547](https://github.com/ShaheerAhmedSiddiqui/Parcel-Dispatch-and-Tracking-System/actions/runs/46168205547) completed successfully for commit `5f92c029a54cc81d508297afbd07d58a9cb219d2`.
+
+**UAT-01 through UAT-07 remain Not Run / Pending.** These automated results do not constitute browser-based UAT, participant review, reviewer sign-off, or screenshot evidence. Execute the seven scenarios in Sections 9.4–9.5 with the Administrator / Courier Clerk, Delivery Staff, and public Customer workflows. Record actual participant/reviewer details, date, outcome, decision and screenshot for each scenario. Do not mark any UAT scenario accepted until it has actually been demonstrated and reviewed.

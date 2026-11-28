@@ -165,3 +165,17 @@ The new tests do not count as passed until the updated suite completes successfu
 The above statuses are based on PR #27 CI run [46161684598](https://github.com/ShaheerAhmedSiddiqui/Parcel-Dispatch-and-Tracking-System/actions/runs/46161684598). The run passed 38 regular automated tests and 9 isolated MySQL workflow tests. These statuses apply to the PR branch; code fixes are not yet merged to `main`.
 
 Requirements that depend on browser visual inspection, database outage, broad performance/load, all negative input permutations and the seven human UAT decisions remain Not Run or Partial Pass as indicated above.
+
+
+---
+
+## 11. Latest automated verification reference — 28 November 2026
+
+Latest PR-branch commit: [5f92c02](https://github.com/ShaheerAhmedSiddiqui/Parcel-Dispatch-and-Tracking-System/commit/5f92c029a54cc81d508297afbd07d58a9cb219d2).
+
+- Local `npm test`: 38 tests passed, 0 failed; 9 DB-specific tests skipped by design.
+- Local `npm run test:db`: 9 tests passed, 0 failed, using the isolated `parcel_db_test` database.
+- GitHub Actions [run 46168205547](https://github.com/ShaheerAhmedSiddiqui/Parcel-Dispatch-and-Tracking-System/actions/runs/46168205547): completed successfully for the same commit.
+- The local SYS-09 response-time sample was 14.79 ms p95 across 20 sequential tracking requests; this is only a low-load baseline.
+
+These outcomes supersede the older CI run references above for the final automated verification. They do not change unexecuted manual requirements to Pass: browser/viewport inspection, database-outage checks, broad performance/load checks, and UAT reviewer decisions remain Not Run / Partial Pass as applicable.
