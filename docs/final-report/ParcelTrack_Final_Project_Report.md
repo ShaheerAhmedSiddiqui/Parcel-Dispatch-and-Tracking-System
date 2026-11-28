@@ -370,7 +370,9 @@ The post-merge CI evidence used by D7 records:
 
 The two suites run separately. The database-backed tests are intentionally skipped by the regular npm test command and run by npm run test:db against the guarded parcel_db_test database.
 
-**Evidence:** [GitHub Actions post-merge run 46170026887](https://github.com/ShaheerAhmedSiddiqui/Parcel-Dispatch-and-Tracking-System/actions/runs/46170026887).
+**D6/D7 baseline evidence:** [GitHub Actions post-merge run 46170026887](https://github.com/ShaheerAhmedSiddiqui/Parcel-Dispatch-and-Tracking-System/actions/runs/46170026887).
+
+**Deliverable 8 branch verification:** [GitHub Actions PR run 46188806139](https://github.com/ShaheerAhmedSiddiqui/Parcel-Dispatch-and-Tracking-System/actions/runs/46188806139) also completed successfully on the D8 branch. Its regular Jest/Supertest step recorded 38 passed, 0 failed (9 database tests intentionally skipped in that command); the separate MySQL workflow step recorded 9 passed, 0 failed. Combined: 47 passed, 0 failed. This confirms the automated workflow on the D8 branch; it does not replace a clean local setup, manual browser demonstration or screenshot evidence.
 
 A successful automated run means the recorded tests passed. It does not prove that all application behaviors, every SRS requirement, all browser configurations or production load conditions are fully verified.
 
