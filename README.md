@@ -94,6 +94,8 @@ Parcel-Dispatch-and-Tracking-System/
 │   ├── design/
 │   ├── project_proposal/
 │   ├── testing/
+│   ├── final-report/
+│   ├── screenshots/
 │   └── workflow-notes.md
 ├── public/
 │   ├── css/
@@ -369,27 +371,7 @@ This is a diagnostic script; it is not a substitute for either Jest test command
 
 ## 10. Screenshots
 
-The current repository contains the ParcelTrack logo at `public/images/logo.png`, but it does not yet contain screenshots of the running application. To complete this section, capture screenshots from the actual locally running application and add them under `docs/screenshots/`.
-
-Recommended screenshots:
-
-1. Public home page with the tracking form.
-2. Staff login page.
-3. Administrator dashboard.
-4. Parcel registration form (after pricing rules have been configured).
-5. Parcel details / staff assignment view.
-6. Delivery staff dashboard or delivery details page.
-7. Public tracking result showing a sample tracking number and shipment history.
-
-After adding the image files, embed them here using relative links, for example:
-
-```markdown
-![ParcelTrack home page](docs/screenshots/home.png)
-![Administrator dashboard](docs/screenshots/admin-dashboard.png)
-![Public parcel tracking](docs/screenshots/public-tracking.png)
-```
-
-Only commit screenshots containing synthetic/demo parcel data. Do not include real customer contact details, passwords, session cookies, or other private information.
+The current repository contains the ParcelTrack logo at `public/images/logo.png`, but the final Deliverable 8 screenshot set has not yet been captured. Follow `docs/screenshots/README.md` for the required evidence list, filenames and privacy precautions. Capture images from the actual locally running application using synthetic/demo data; do not substitute mockups or fabricated screenshots. After adding the image files, embed the real captures here using relative Markdown image links. Do not include real customer contact details, passwords, session cookies, or other private information.
 
 ## 11. Current Limitations and Development Notes
 
@@ -399,7 +381,7 @@ Only commit screenshots containing synthetic/demo parcel data. Do not include re
 - There is no dedicated `test:unit`, `test:integration`, or `dev` npm script in the current `package.json`; use `npm test` and `npm run test:db`.
 - The current implementation uses the default in-memory Express session store. This is suitable only for a local demonstration, not a production deployment.
 - CSRF protection and login rate limiting/account lockout are not currently implemented.
-- Screenshots of the running application still need to be captured and committed under `docs/screenshots/`.
+- Actual application screenshots still need to be captured and committed under `docs/screenshots/`; see `docs/screenshots/README.md`.
 
 ## 12. Project Scope
 
@@ -426,6 +408,8 @@ Project documents are maintained in the `docs/` directory:
 - **Backend implementation notes:** `docs/BACKEND.md`
 - **GitHub workflow notes:** `docs/workflow-notes.md`
 - **Software testing and quality reports:** `docs/testing/`, including the final Deliverable 7 software quality metrics report.
+- **Final project report:** `docs/final-report/ParcelTrack_Final_Project_Report.md` (Deliverable 8 draft; pending team review and final evidence).
+- **Screenshot evidence checklist:** `docs/screenshots/README.md`.
 
 ## 15. License
 
