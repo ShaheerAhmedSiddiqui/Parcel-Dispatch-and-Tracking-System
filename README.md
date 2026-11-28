@@ -2,7 +2,7 @@
 
 ParcelTrack is a web-based application for managing parcel bookings, delivery staff assignments, shipment status updates, and public parcel tracking. It is being developed as a Software Quality Engineering (SQE) course project.
 
-> **Implementation status:** This README describes the code currently present on the repository's `main` branch. It distinguishes implemented functionality from setup requirements and known limitations. The application is intended for local development and academic demonstration, not production deployment.
+> **Implementation status:** This README describes the implementation and setup available in the repository. It distinguishes implemented functionality from setup requirements and known limitations. The application is intended for local development and academic demonstration, not production deployment.
 
 ## 1. Problem Statement
 
@@ -14,7 +14,7 @@ ParcelTrack centralizes these activities in one application. Staff can register 
 
 ### Administrator / Courier Clerk
 
-- Sign in to the staff area using an email address and password.
+- Sign in to the staff area using a username or email address and password.
 - View the administrator dashboard and parcel list.
 - Register a parcel with sender, receiver, address, weight, distance, and delivery-type information.
 - Request a delivery-charge quote using the configured pricing rules.
