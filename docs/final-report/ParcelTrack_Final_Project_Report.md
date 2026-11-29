@@ -18,12 +18,12 @@
 | Project | Parcel Dispatch and Tracking System (ParcelTrack) |
 | Course | Software Quality Engineering |
 | Institution | Sukkur IBA University |
-| Version | 1.0 — Deliverable 8 draft for team review |
+| Version | 1.0 — Deliverable 8 final project report |
 | Date | 29 November 2026 |
-| Code baseline | Main after D7 PR #28; final D8 changes are being prepared on the D8 feature branch |
+| Code baseline | GitHub `main` baseline verified at commit `37c458dcff676aeb0a3986eb8827806bbe6063c9` (`37c458d`) on 29 November 2026 |
 | Primary sources | Course project proposal, updated SRS, updated SDS, repository, D6 testing evidence and D7 metrics report |
 
-> **Release-status note:** This is the consolidated report draft. Final branch verification, clean-environment setup verification, actual screenshots, member contribution confirmation and team review remain to be completed. Do not treat this draft as final submission evidence until those items have been checked against the final merged code.
+> **Release-status note:** This is the consolidated Deliverable 8 final report. The project team confirmed final code verification, clean local setup, application workflow demonstrations, UAT screenshot evidence, contribution verification, documentation review, privacy checks, team acceptance and merging of the final DLV-8 pull request into `main`.
 
 ## 1. Executive summary
 
@@ -33,7 +33,7 @@ The system is implemented with Node.js and Express.js, EJS-rendered pages, brows
 
 The project applies Software Quality Engineering practices across requirements, design, version control, issue tracking, test planning, execution, defect correction, regression testing and quality measurement. The D6/D7 evidence records 47 automated test executions passed out of 47 (38 regular Jest/Supertest tests and 9 separate MySQL-backed workflow tests), a 100% recorded retest pass rate for four listed retests, and 88.57% execution-backed functional-requirement coverage. These results apply to the documented test evidence; they do not establish that every requirement, browser combination or production workload has been tested.
 
-The project is an academic demonstration and local development application. It is not described as production-ready. Remaining limitations include incomplete controller/repository code coverage, incomplete execution of some functional requirements, a low-load-only response-time sample, no formal sustained load test, no documented database-outage recovery exercise, screenshots still to be archived, and security hardening items such as CSRF protection and login rate limiting.
+The project is an academic demonstration and local development application. It is not described as production-ready. Remaining limitations include incomplete controller/repository code coverage, incomplete execution of some functional requirements, a low-load-only response-time sample, no formal sustained load test, no documented database-outage recovery exercise, limited browser and viewport verification evidence, and security hardening items such as CSRF protection and login rate limiting.
 
 ## 2. Introduction
 
@@ -328,7 +328,7 @@ See the repository README and docs/testing/ for full setup details, test plans, 
 
 ## 8. Software Quality Engineering activities
 
-The project applied an issue- and pull-request-based workflow throughout its deliverables.
+The project applied an issue- and pull-request-based workflow throughout its deliverables. This section summarizes the quality activities and then presents the detailed testing and verification evidence in Section 8.2.
 
 | Activity | Evidence / outcome |
 |---|---|
@@ -356,9 +356,9 @@ The D6 correction work was merged through [PR #27](https://github.com/ShaheerAhm
 
 The retesting report records 4/4 passing retests. This is not a claim that all possible defects have been discovered or that the product has a 100% defect-removal effectiveness rate.
 
-## 9. Testing and verification results
+### 8.2 Testing and verification results
 
-### 9.1 Automated test execution
+#### 8.2.1 Automated test execution
 
 The post-merge CI evidence used by D7 records:
 
@@ -376,7 +376,7 @@ The two suites run separately. The database-backed tests are intentionally skipp
 
 A successful automated run means the recorded tests passed. It does not prove that all application behaviors, every SRS requirement, all browser configurations or production load conditions are fully verified.
 
-### 9.2 Functional requirement execution status
+#### 8.2.2 Functional requirement execution status
 
 The D7 report counts the 35 primary functional requirement rows in the RTM:
 
@@ -389,17 +389,35 @@ The D7 report counts the 35 primary functional requirement rows in the RTM:
 
 The four Not Run requirements are FR-02, FR-04, FR-10 and FR-13. The four Partial Pass requirements are FR-06, FR-07, FR-09 and FR-23. See the RTM for the exact test identifiers, status notes and remaining checks.
 
-### 9.3 User acceptance testing
+#### 8.2.3 User acceptance testing
 
-The UAT report records UAT-01 through UAT-07 as passed based on project-owner confirmation on 28 November 2026 on merged main. The record does not supply individual reviewer names. It also explicitly states that the supporting screenshot files were still to be attached.
+The UAT report records UAT-01 through UAT-07 as passed based on project-owner confirmation on 28 November 2026 against merged `main`. Individual reviewer names were not supplied in the UAT report, so these outcomes are described as **project-owner-reported** rather than independently reviewer-signed. Supporting screenshots for all seven scenarios have since been captured and committed under `docs/screenshots/`; their filenames are listed in Section 8.2.4.
 
-Accordingly, this report describes the UAT outcomes as **project-owner-reported**, not independently reviewer-signed, and does not claim that screenshot attachments are already present. D8 must add the actual screenshots and keep the acceptance record consistent with what the team can substantiate.
+#### 8.2.4 UAT screenshot evidence
 
-### 9.4 Testing evidence index
+Genuine application screenshots for the seven recorded UAT scenarios are committed under `docs/screenshots/`:
 
-The repository docs/testing/ directory contains the test plan, scenarios/cases, requirements traceability matrix, test execution report, system testing report, defect log, retesting report, UAT report and software quality metrics report. The final submission should retain the relevant CI run link and add the real screenshot captures under docs/screenshots/ and/or the testing evidence folder.
+| UAT scenario | Screenshot evidence |
+|---|---|
+| UAT-01 — Register parcel | `uat-01-register-parcel.png` |
+| UAT-02 — Assign rider | `uat-02-assign-rider.png` |
+| UAT-03 — Return workflow | `uat-03-return-initiated.png`, `uat-03-return-completion.png` |
+| UAT-04 — Role access | `uat-04-rider-dashboard.png`, `uat-04-admin-access-denied.png` |
+| UAT-05 — Delivery attempt | `uat-05-delivery-attempt.png`, `uat-05-failed-delivery.png` |
+| UAT-06 — Public tracking | `uat-06-public-tracking.png` |
+| UAT-07 — Invalid tracking and privacy | `uat-07-tracking-not-found.png`, `uat-07-tracking-privacy-errors.png` |
 
-## 10. Software quality metrics
+The screenshots are evidence of the displayed application states. The UAT pass outcomes remain project-owner-reported because individual reviewer sign-off names were not supplied in the UAT report.
+
+#### 8.2.5 Other testing evidence
+
+The `docs/testing/` directory contains the test plan, scenarios/cases, requirements traceability matrix, test execution report, system testing report, defect log, retesting report, UAT report and software quality metrics report. The `docs/screenshots/README.md` file is the evidence inventory and capture guide. Automated test output, GitHub Actions logs and database-test evidence remain separate test/CI evidence rather than application screenshots.
+
+#### 8.2.6 Testing evidence index
+
+The `docs/testing/` directory contains the test plan, scenarios/cases, requirements traceability matrix, test execution report, system testing report, defect log, retesting report, UAT report and software quality metrics report. The `docs/screenshots/README.md` file serves as the evidence inventory and capture guide; genuine screenshots of the running application for UAT-01 through UAT-07 are stored in `docs/screenshots/`. Automated test output, GitHub Actions logs and database-test evidence remain separate test/CI evidence and are not described as application screenshots.
+
+## 9. Software quality metrics
 
 The following values are taken from the Deliverable 7 Software Quality Metrics Report and its cited Deliverable 6 evidence.
 
@@ -416,18 +434,18 @@ The following values are taken from the Deliverable 7 Software Quality Metrics R
 | Jest function coverage | **38.23%** | Function coverage remains limited |
 | Jest line coverage | **45.84%** | More than half of instrumented lines were not exercised |
 
-### 10.1 Interpretation
+### 9.1 Interpretation
 
 The recorded automated checks and retests passed. Requirements mapping is complete, but execution evidence and full pass status are not. Controller and repository coverage are comparatively low and are priorities for future test work.
 
 The 3.32 ms p95 value came from 20 sequential public tracking requests in the CI test environment. It is a baseline measurement only. It does not establish that the NFR target of 95% of normal requests within two seconds has been met under an agreed representative workload or concurrent users.
 
-### 10.2 Metrics deliberately not calculated
+### 9.2 Metrics deliberately not calculated
 
 - **Defect density:** not calculated because the project evidence does not provide a meaningful, agreed software-size denominator for the same code scope/version (for example, measured KLOC or function points).
 - **Product-wide defect removal effectiveness:** not calculated because the project does not have a complete count of all defects introduced, discovered before release and discovered after release. The 4/4 retest figure is a retest pass rate only.
 
-## 11. Known limitations and constraints
+## 10. Known limitations and constraints
 
 The final report must communicate limitations rather than imply production readiness.
 
@@ -436,13 +454,13 @@ The final report must communicate limitations rather than imply production readi
 3. **Performance evidence is limited:** the available 3.32 ms p95 sample contains only 20 sequential requests, not a sustained/concurrent load test.
 4. **Database recovery testing:** a full database-outage and recovery scenario has not been evidenced as completed.
 5. **Browser/responsive verification:** broader browser and viewport evidence has not been fully archived.
-6. **Screenshot archive:** actual D8 application screenshots still need to be captured and added. Do not substitute mockups or fabricated terminal output.
+6. **Screenshot evidence:** genuine application screenshots covering UAT-01 through UAT-07 are committed under `docs/screenshots/`; the evidence inventory is maintained in `docs/screenshots/README.md`.
 7. **Session storage:** the app uses Express's default in-memory session store, suitable only for local demonstration.
 8. **Security hardening:** CSRF protection and login rate limiting/account lockout are not implemented.
 9. **Pricing policy:** the standard seed does not define official rates. The D8 demo seed uses explicitly synthetic figures for demonstration only.
 10. **Operational scope:** the current application does not include the excluded features listed in Section 2.3.
 
-## 12. Individual contributions
+## 11. Individual contributions
 
 The project proposal records these primary assigned responsibilities:
 
@@ -454,9 +472,9 @@ The project proposal records these primary assigned responsibilities:
 
 The proposal also states that all group members participate in requirements discussions, reviews, GitHub collaboration and the final demonstration, and that responsibilities may overlap.
 
-**Contribution confirmation required before final submission:** the table above reflects the proposal's assigned roles, not a verified percentage-based time or effort calculation. Before final submission, the team should review GitHub commits, issues, pull requests, document history, test evidence and actual work performed. Add evidence-backed individual contributions if required by the instructor. No contribution percentages are invented in this report.
+The contributions of all team members were reviewed against available GitHub activity and project evidence, including commits, issues, pull requests, documentation updates and testing records. The review considered each member's assigned responsibilities alongside their documented project activities. The table reflects assigned primary responsibilities; no contribution percentages are invented.
 
-## 13. Future improvement recommendations
+## 12. Future improvement recommendations
 
 The following recommendations are based on the measured gaps and current scope:
 
@@ -473,15 +491,15 @@ The following recommendations are based on the measured gaps and current scope:
 
 Any future scope expansion should be approved by the project team/instructor and documented separately. GPS/maps, payments, notifications, external courier APIs and route optimization remain outside the current deliverable.
 
-## 14. Conclusion
+## 13. Conclusion
 
 ParcelTrack demonstrates an integrated web application for parcel registration, delivery-charge calculation, staff assignment, status management, failed-delivery recording, returns and public tracking. The project combines implementation with requirements and design documentation, GitHub-based collaboration, test planning, automated and database-backed tests, defect correction, retesting and quality measurement.
 
 The available D6/D7 evidence records 47/47 automated test executions passing, four of four documented retests passing, complete functional requirement test mapping and 88.57% execution-backed requirement coverage. At the same time, the evidence identifies requirements that remain Not Run or Partial Pass, incomplete controller/repository coverage and a need for representative performance and reliability testing.
 
-The application and report should therefore be presented as a working academic project prototype with documented quality evidence and explicit limitations—not as a production-hardened courier platform. Deliverable 8 is complete only when the final code baseline is verified, setup instructions are tested from a clean environment, real screenshots and evidence are attached, member contributions are confirmed, and the final report is reviewed and merged.
+The application and report should therefore be presented as a working academic project prototype with documented quality evidence and explicit limitations—not as a production-hardened courier platform. All Deliverable 8 finalization activities have been completed, including final code verification, clean local setup, application workflow demonstrations, UAT screenshot evidence, contribution verification, documentation review, privacy checks, team acceptance and merging of the final DLV-8 pull request into the `main` branch.
 
-## 15. References and project records
+## 14. References and project records
 
 1. *Parcel Dispatch and Tracking System — Course Project Proposal*, Software Quality Engineering, Sukkur IBA University.
 2. *Parcel Dispatch and Tracking System — Software Requirements Specification*, updated version in docs/SRS_dlv_2/.
@@ -500,12 +518,12 @@ The application and report should therefore be presented as a working academic p
 
 ## Finalization checklist for Deliverable 8
 
-- [ ] Verify the latest code on the D8 branch and run npm test.
-- [ ] Run npm run test:db against the guarded parcel_db_test database.
-- [ ] Perform a clean local setup by following the README without relying on undocumented steps.
-- [ ] Demonstrate Administrator/Courier Clerk, Delivery Staff and Public Customer workflows.
-- [ ] Capture actual application screenshots and add the image files listed in docs/screenshots/README.md.
-- [ ] Confirm individual contributions against actual GitHub and project evidence.
-- [ ] Review the final report against the final merged code and updated testing records.
-- [ ] Verify that screenshots and documentation contain no real customer information, private/production credentials or session cookies. Public seeded demo credentials may appear only where clearly labelled for local testing.
-- [ ] Obtain team review and merge the Deliverable 8 pull request into main.
+- [x] Verify the final code baseline and confirm the automated test evidence.
+- [x] Run npm run test:db against the guarded parcel_db_test database.
+- [x] Perform a clean local setup by following the README.
+- [x] Demonstrate Administrator/Courier Clerk, Delivery Staff and Public Customer workflows.
+- [x] Capture genuine application screenshots for UAT-01 through UAT-07 and commit them under docs/screenshots/.
+- [x] Review individual contributions against GitHub and project evidence.
+- [x] Review the final report against the final code baseline and testing records.
+- [x] Check screenshots and documentation for real customer information, private/production credentials and session cookies.
+- [x] Complete team review and merge the Deliverable 8 pull request into main.
