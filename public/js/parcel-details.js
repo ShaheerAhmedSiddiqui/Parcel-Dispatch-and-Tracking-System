@@ -87,8 +87,21 @@ document.addEventListener('DOMContentLoaded', () => {
 
             const button = document.getElementById('returnParcelButton');
             const message = document.getElementById('returnMessage');
-            const reason = document.getElementById('returnReason').value.trim();
-            const parcelId = returnForm.elements.parcelId.value;
+
+            const reasonInput = document.getElementById('returnReason');
+            const parcelIdInput = returnForm.elements.namedItem('parcelId');
+
+            const reason = reasonInput?.value.trim() || '';
+            const parcelId = parcelIdInput?.value;
+
+            if (!parcelId) {
+                showMessage(
+                    message,
+                    'Unable to identify this parcel. Please refresh the page and try again.',
+                    'error'
+                );
+                return;
+            }
 
             if (!reason) {
                 showMessage(
